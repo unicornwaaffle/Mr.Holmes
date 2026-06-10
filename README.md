@@ -86,50 +86,117 @@ proot -0 chmod +x install_Termux.sh
 <br>
 
 #  USAGE LINUX/MAC:
-    cd Mr.Holmes
-    sudo python3 MrHolmes.py
-    OR:
-    cd Mr.Holmes
-    cd Launchers
-    Execute Launcher.sh
+```bash
+cd Mr.Holmes
+sudo python3 MrHolmes.py
+```
+
+**OR, from the project root:**
+```bash
+cd Launchers
+bash Launcher.sh
+```
 
 <br>
     
-#  USAGE LINUX/MAC(Venv Enviroment):
-    cd Mr.Holmes
-    source .lib_venv/bin/activate
-    python3 MrHolmes.py
+#  USAGE LINUX/MAC (Venv Environment):
+```bash
+cd Mr.Holmes
+python3 -m venv .venv
+source .venv/bin/activate
+pip3 install -r requirements.txt
+python3 MrHolmes.py
+```
 
 <br>
 
 #  USAGE TERMUX/WINDOWS:
-    python3 MrHolmes.py
+```bash
+python3 MrHolmes.py
+```
 <br>
 
 #  USAGE WINDOWS:
-    python MrHolmes.py
-    OR
-    cd Launchers
-    Execute Win_Launcher.exe
+```cmd
+python MrHolmes.py
+```
+
+**OR:**
+```cmd
+cd Launchers
+Execute Win_Launcher.exe
+```
 
 <br>
 
 # API KEY LINK:
-    https://whois.whoisxmlapi.com
+**WhoIS API:** https://whois.whoisxmlapi.com
+<br>
+
+# :heavy_check_mark: HOW TO USE WHOIS API:
+
+## Step 1: Get Your API Key
+1. Visit **https://whois.whoisxmlapi.com**
+2. Create a free account (or login if you already have one)
+3. Go to **Account > API Key** section
+4. Copy your API Key
+
+## Step 2: Add API Key to Configuration
+You have two options:
+
+### Option A: Edit Configuration File
+Edit the file: `Configuration/Configuration.ini`
+```ini
+[Settings]
+Api_Key = YOUR_API_KEY_HERE
+```
+
+### Option B: Use Configuration Menu in Mr.Holmes
+1. Run Mr.Holmes:
+   ```bash
+   python3 MrHolmes.py
+   ```
+2. Accept the EULA agreement
+3. Select option `(4)CONFIGURATION`
+4. Enter your API Key when prompted
+5. The tool will save it automatically
+
+## Step 3: Use WHOIS Features
+Once your API key is configured, you can use:
+
+### Domain/Website OSINT (Option 3)
+- **WHOIS Lookup:** Get registrant information (name, organization, email, phone, address)
+- **Domain Reputation:** Check if domain is malicious
+- **Email Verification:** Check if email is associated with social services
+
+### Features Available:
+- 📋 **Registrant Information:** Owner details, contact info
+- 📅 **Domain Dates:** Creation, update, expiration dates
+- 📍 **Geographic Data:** Country, state, city, street address
+- 🔒 **Domain Reputation:** Security status and threats
+- ✉️ **Email Lookup:** Find which services an email is registered on
+
+## Important Notes:
+- API key can be left as `None` if you don't have one - the tool will use basic whois command instead
+- Free accounts have request limits - check your account for quota
+- Without API key, some advanced features may not work fully
+- Keep your API key private and don't share it publicly
+
 <br>
 
 # SETTINGS FOLDER:
-
-    Configuration/Configuration.ini
+**Configuration file location:**
+```
+Configuration/Configuration.ini
+```
 <br>
 
 # :heavy_exclamation_mark: ATTENTION
-**DATABASE NOT AVAIABLE ON TERMUX**
+**Database is NOT available on Termux**
 <br>
 
 # :heavy_exclamation_mark: ATTENTION ON WINDOWS
-**IF PYTHON AND PHP WONT INSTALL YOU HAVE TO DOWNLOAD THEM MANUALLY:**
-    
+**If Python and PHP won't install, you will need to download them manually**
 <br>
 
 # VERSIONS LIST:

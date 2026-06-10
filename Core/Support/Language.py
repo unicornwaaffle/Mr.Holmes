@@ -8,14 +8,31 @@ import os
 from configparser import ConfigParser
 
 
+DEFAULT_CONFIG = {
+    "language": "english",
+    "useragent_List": "Useragents/Useragent.txt",
+}
+
+
 class Translation:
 
     @staticmethod
-    def Get_Language():
+    def _read_config():
         Config_file = "Configuration/Configuration.ini"
         Parser = ConfigParser()
         Parser.read(Config_file)
-        Lang = Parser["Settings"]["language"]
+        if not Parser.has_section("Settings"):
+            return DEFAULT_CONFIG.copy()
+        settings = Parser["Settings"]
+        return {
+            "language": settings.get("language", DEFAULT_CONFIG["language"]).strip().lower() or DEFAULT_CONFIG["language"],
+            "useragent_List": settings.get("useragent_List", DEFAULT_CONFIG["useragent_List"]),
+        }
+
+    @staticmethod
+    def Get_Language():
+        settings = Translation._read_config()
+        Lang = settings["language"]
         filename = "Lang/{}.json".format(Lang)
         if os.path.isfile(filename):
             filename = filename
@@ -45,10 +62,8 @@ class Translation:
     
     @staticmethod
     def Get_Language2():
-        Config_file = "Configuration/Configuration.ini"
-        Parser = ConfigParser()
-        Parser.read(Config_file)
-        Lang = Parser["Settings"]["language"]
+        settings = Translation._read_config()
+        Lang = settings["language"]
         filename = "Lang/{}.json".format(Lang)
         if os.path.isfile(filename):
             Lang = Lang.upper()
